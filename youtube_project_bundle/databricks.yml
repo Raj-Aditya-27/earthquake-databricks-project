@@ -1,0 +1,23 @@
+bundle:
+  name: youtube_project_bundle
+
+variables:
+  catalog:
+    default: youtube_dev
+  spn_id:
+    default: adityarajofficial027@gmail.com
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: youtube_dev
+
+  prod:
+    mode: production
+    variables:
+      catalog: youtube_prod
+
+include:
+  - resources/*.yml

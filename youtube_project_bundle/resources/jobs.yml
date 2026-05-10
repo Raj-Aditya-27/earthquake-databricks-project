@@ -1,0 +1,32 @@
+resources:
+  jobs:
+    Youtube_EarthQuake_End_End_Job:
+      name: Youtube_EarthQuake_End_End_Job_${bundle.target}
+
+      tasks:
+        - task_key: Ingestion_Bronze
+          notebook_task:
+            notebook_path: ../src/notebooks/Ingestion_Bronze.py
+            base_parameters:
+              catalog_name: ${var.catalog}
+            source: WORKSPACE
+          environment_key: default
+
+        - task_key: Bronze_Silver_EarthQuake
+          depends_on:
+            - task_key: Ingestion_Bronze
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.bronze_silver_earthquake_etl.id}
+            full_refresh: false
+
+      environments:
+        - environment_key: default
+          spec:
+            client: "1"
+
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog}
+
+      queue:
+        enabled: true
