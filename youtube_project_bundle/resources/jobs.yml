@@ -10,7 +10,6 @@ resources:
             base_parameters:
               catalog_name: ${var.catalog}
             source: WORKSPACE
-          environment_key: default
 
         - task_key: Bronze_Silver_EarthQuake
           depends_on:
@@ -18,11 +17,6 @@ resources:
           pipeline_task:
             pipeline_id: ${resources.pipelines.bronze_silver_earthquake_etl.id}
             full_refresh: false
-
-      environments:
-        - environment_key: default
-          spec:
-            client: "1"
 
       parameters:
         - name: catalog_name

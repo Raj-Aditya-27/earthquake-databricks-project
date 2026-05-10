@@ -4,8 +4,6 @@ bundle:
 variables:
   catalog:
     default: youtube_dev
-  spn_id:
-    default: adityarajofficial027@gmail.com
 
 targets:
   dev:
@@ -13,11 +11,15 @@ targets:
     default: true
     variables:
       catalog: youtube_dev
+    workspace:
+      root_path: /Workspace/Users/adityarajofficial027@gmail.com/.bundle/${bundle.name}/${bundle.target}
 
   prod:
     mode: production
     variables:
       catalog: youtube_prod
+    workspace:
+      root_path: /Workspace/Users/adityarajofficial027@gmail.com/.bundle/${bundle.name}/${bundle.target}
 
 include:
   - resources/*.yml
